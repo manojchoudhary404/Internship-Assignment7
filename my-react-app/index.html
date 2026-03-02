@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>assignment7 IPL 2022 Points Table</title>
+</head>
+<body>
+
+  <h2>IPL Season 2022 - Points Table (Sorted by NRR Ascending)</h2>
+
+  <table border="1" id="pointsTable">
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th>Matches</th>
+        <th>Won</th>
+        <th>Lost</th>
+        <th>Tied</th>
+        <th>NRR</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <script>
+    const apiURL = "https://my-json-server.typicode.com/FreSauce/json-ipl/data";
+
+    fetch(apiURL)
+      .then(response => response.json())
+      .then(data => {
+        // Sort data in ascending order based on NRR
+        data.sort((a, b) => a.NRR - b.NRR);
+
+        const tableBody = document.querySelector("#pointsTable tbody");
+
+        data.forEach(team => {
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+            <td>${team.Team}</td>
+            <td>${team.Matches}</td>
+            <td>${team.Won}</td>
+            <td>${team.Lost}</td>
+            <td>${team.Tied}</td>
+            <td>${team.NRR}</td>
+            <td>${team.Points}</td>
+          `;
+
+          tableBody.appendChild(row);
+        });
+      })
+      .catch(error => {
+        console.error("Error fetching data:", error);
+      });
+  </script>
+
+</body>
+</html>
